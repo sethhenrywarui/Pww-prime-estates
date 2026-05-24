@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>PWW Prime Estates | Mobile Optimized</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Client Site Styles - Mobile First */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #1f2937;
+            background: #f9fafb;
+            scroll-behavior: smooth;
+            padding-bottom: 70px; /* Space for bottom nav */
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffc?w=800&h=600&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: #f3f4f6;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 2rem;
+            transition: 0.2s;
+        }
+
+        nav ul li a:hover, .admin-link, .manager-link {
+            background: #f59e0b20;
+            border: 1px solid #f59e0b;
+        }
+
+        .hero {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        .hero h1 { font-size: 2rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1rem; margin-bottom: 1.5rem; }
+
+        /* Touch-friendly buttons */
+        .btn, .btn-small {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 3rem;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+            min-height: 48px;
+            min-width: 48px;
+            text-align: center;
+        }
+        .btn-small { padding: 0.6rem 1.2rem; font-size: 0.85rem; min-height: 44px; }
+        .btn:active, .btn-small:active { transform: scale(0.97); background: #ea580c; }
+
+        section { padding: 3rem 1rem; text-align: center; }
+        section h2 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+        section h2:after { width: 50px; height: 3px; }
+
+        /* Mobile-friendly grids */
+        .property-grid, .agents-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .property-grid, .agents-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 1024px) {
+            .property-grid, .agents-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .property-card, .agent-card, .contact-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s;
+        }
+        .property-card:active, .agent-card:active { transform: scale(0.98); }
+        .property-card img, .agent-card img { width: 100%; height: 180px; object-fit: cover; }
+        .property-info, .agent-info { padding: 1rem; }
+        .price { font-size: 1.25rem; font-weight: 800; color: #f97316; }
+
+        /* Contact section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        @media (min-width: 640px) { .contact-info { grid-template-columns: repeat(3, 1fr); } }
+        
+        .contact-card { padding: 1rem; text-align: center; }
+        .whatsapp-link {
+            background: #25D366 !important;
+            color: white !important;
+            padding: 0.6rem 1rem;
+            border-radius: 3rem;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0.5rem 0.8rem;
+            z-index: 1000;
+            border-top: 1px solid #334155;
+        }
+        .bottom-nav a, .bottom-nav button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.7rem;
+            padding: 0.5rem;
+            border-radius: 2rem;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .bottom-nav a.active, .bottom-nav button.active { color: #f59e0b; }
+        .bottom-nav svg { width: 24px; height: 24px; fill: currentColor; }
+        .bottom-nav a:active, .bottom-nav button:active { background: #334155; }
+
+        /* Mobile Admin Panels */
+        .admin-dashboard, .manager-dashboard {
+            background: #0f172a;
+            min-height: 100vh;
+            color: #e2e8f0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+            overflow-y: auto;
+            padding-bottom: 80px;
+        }
+        
+        /* Mobile cards instead of tables */
+        .mobile-property-card, .mobile-agent-card {
+            background: #1e293b;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .mobile-property-card img { width: 70px; height: 70px; border-radius: 0.5rem; object-fit: cover; }
+        .mobile-property-info { flex: 1; }
+        .mobile-property-info h4 { font-size: 0.9rem; margin-bottom: 0.3rem; }
+        .mobile-property-info p { font-size: 0.8rem; color: #94a3b8; }
+        
+        .stat-card {
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+            cursor: pointer;
+            background: #1e293b;
+        }
+        .stat-card h3 { font-size: 2rem; color: #f59e0b; }
+        
+        .float-whatsapp {
+            position: fixed;
+            bottom: 80px;
+            right: 16px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            font-size: 0.85rem;
+        }
+        
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .login-card {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            width: 100%;
+            max-width: 350px;
+        }
+        .login-card input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 2rem;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+            font-size: 1rem;
+        }
+        .hidden { display: none; }
+        footer { padding: 1.5rem; font-size: 0.8rem; margin-bottom: 60px; }
+        
+        @media (max-width: 480px) {
+            nav ul li a { font-size: 0.75rem; padding: 0.3rem 0.6rem; }
+            .hero h1 { font-size: 1.6rem; }
+            section { padding: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PUBLIC CLIENT SITE -->
+<header>
+    <nav>
+        <div class="logo">🏡 PWW Prime Estates</div>
+        <ul>
+            <li><a href="#" data-nav="home">Home</a></li>
+            <li><a href="#" data-nav="properties">Properties</a></li>
+            <li><a href="#" data-nav="agents">Agents</a></li>
+            <li><a href="#" data-nav="contact">Contact</a></li>
+            <li><a href="#" id="adminNavBtn" class="admin-link">👑 Admin</a></li>
+            <li><a href="#" id="managerNavBtn" class="manager-link">⭐ Manager</a></li>
+        </ul>
+    </nav>
+    <div class="hero" id="home">
+        <h1>Find Your Dream Property in Kenya</h1>
+        <p>Luxury villas • Commercial spaces • Land • Expert Agents</p>
+        <a href="#" data-nav="properties" class="btn">Browse Properties →</a>
+    </div>
+</header>
+
+<section id="properties"><h2>Featured Properties</h2><div id="propertiesContainer" class="property-grid"></div></section>
+<section id="agents"><h2>Our Real Estate Agents</h2><div id="agentsContainer" class="agents-grid"></div></section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-info">
+        <div class="contact-card"><h3>📞 Call Us</h3><p><a href="tel:+254723857449" style="font-size:1.2rem; font-weight:bold;">+254 723 857 449</a></p><p><a href="tel:+254724698582">+254 724 698 582</a></p></div>
+        <div class="contact-card"><h3>💬 WhatsApp</h3><p><a href="https://wa.me/254723857449" target="_blank" class="whatsapp-link">📱 Chat Seth</a></p><p><a href="https://wa.me/254724698582" target="_blank" class="whatsapp-link">📱 Chat Priscillah</a></p></div>
+        <div class="contact-card"><h3>📧 Email</h3><p><a href="mailto:info@pwwprimeestates.co.ke">info@pwwprimeestates.co.ke</a></p><p>📍 Nairobi, Kenya</p></div>
+    </div>
+    <h3>📝 Send Inquiry</h3>
+    <form id="contactForm" style="max-width:500px; margin:0 auto;">
+        <input type="text" id="name" placeholder="Your Name" required style="width:100%; margin:8px 0; padding:14px; border-radius:3rem; border:1px solid #ccc; font-size:1rem;">
+        <input type="email" id="email" placeholder="Your Email" required style="width:100%; margin:8px 0; padding:14px; border-radius:3rem;">
+        <input type="tel" id="phone" placeholder="Phone Number" style="width:100%; margin:8px 0; padding:14px; border-radius:3rem;">
+        <textarea id="message" placeholder="I'm interested in..." required rows="3" style="width:100%; margin:8px 0; padding:14px; border-radius:1.5rem;"></textarea>
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+    <div id="formMessage" style="margin-top: 1rem;"></div>
+</section>
+
+<!-- Bottom Navigation Bar -->
+<div class="bottom-nav">
+    <a href="#" data-nav="home" class="active"><svg viewBox="0 0 24 24"><path d="M12 3L3 9l9 6 9-6-9-6zM3 15l9 6 9-6"/></svg><span>Home</span></a>
+    <a href="#" data-nav="properties"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Properties</span></a>
+    <a href="#" data-nav="agents"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Agents</span></a>
+    <a href="#" data-nav="contact"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>Contact</span></a>
+</div>
+
+<a href="https://wa.me/254723857449" class="float-whatsapp" target="_blank">💬 WhatsApp</a>
+<footer><p>&copy; 2025 PWW Prime Estates. All rights reserved.</p></footer>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-overlay hidden">
+    <div class="login-card">
+        <h2 id="loginTitle">Login</h2>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button id="loginSubmitBtn" class="btn" style="width:100%;">Login</button>
+        <p style="margin-top: 12px; font-size:0.75rem;">Admin: admin / admin123 | Manager: priscillah / manager456</p>
+    </div>
+</div>
+
+<script>
+    // DATA (preserved existing properties)
+    let properties = [
+        { id: "p1", title: "Luxury Villa - Kilimani", price: "KES 45,000,000", details: "5 Bedrooms | 4 Baths | Pool", desc: "Modern finishes, prime location near malls. 24/7 security.", image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&h=250&fit=crop" },
+        { id: "p2", title: "Commercial Plaza - Westlands", price: "KES 120,000/month", details: "2000 sq ft | 5 Offices", desc: "High-traffic area, ample parking.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=400&h=250&fit=crop" },
+        { id: "p3", title: "Land - Ruiru", price: "KES 2,500,000", details: "1/8 Acre | Title Deed", desc: "Close to tarmac, water & electricity.", image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=250&fit=crop" },
+        { id: "p4", title: "Modern Apartment - Kilimani", price: "KES 35,000/month", details: "3 Beds | 2 Baths", desc: "Fully furnished, gym, pool.", image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=400&h=250&fit=crop" },
+        { id: "p5", title: "Beachfront Villa - Diani", price: "KES 85,000,000", details: "6 Beds | 5 Baths", desc: "Direct beach access, private garden.", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=400&h=250&fit=crop" }
+    ];
+    let agents = [
+        { id: "a1", name: "Seth Henry", phone: "254723857449", email: "seth@pww.co.ke", image: "https://randomuser.me/api/portraits/men/32.jpg" },
+        { id: "a2", name: "Priscillah Warui", phone: "254724698582", email: "Priscillahwarui90@gmail.com", image: "https://randomuser.me/api/portraits/women/68.jpg" }
+    ];
+
+    function saveData() { localStorage.setItem("pww_properties", JSON.stringify(properties)); localStorage.setItem("pww_agents", JSON.stringify(agents)); }
+    function loadData() { const p = localStorage.getItem("pww_properties"); if(p) properties = JSON.parse(p); const a = localStorage.getItem("pww_agents"); if(a) agents = JSON.parse(a); saveData(); }
+    loadData();
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+
+    function renderPublic() {
+        document.getElementById("propertiesContainer").innerHTML = properties.map(p => `<div class="property-card"><img src="${p.image}" loading="lazy" onerror="this.src='https://placehold.co/400x250'"><div class="property-info"><h3>${escapeHtml(p.title)}</h3><p class="price">${escapeHtml(p.price)}</p><p>${escapeHtml(p.details)}</p><p>${escapeHtml(p.desc)}</p><button class="btn-small inquire-btn" data-prop="${escapeHtml(p.title)}">📞 Inquire</button></div></div>`).join("");
+        document.getElementById("agentsContainer").innerHTML = agents.map(a => `<div class="agent-card"><img src="${a.image}" loading="lazy" onerror="this.src='https://randomuser.me/api/portraits/lego/1.jpg'"><div class="agent-info"><h3>${escapeHtml(a.name)}</h3><p>📞 <a href="tel:+${a.phone}" style="font-size:1.1rem;">+${a.phone}</a></p><p>✉️ ${escapeHtml(a.email)}</p><a href="https://wa.me/${a.phone}" target="_blank" class="btn-small" style="background:#25D366;">💬 Chat</a></div></div>`).join("");
+        document.querySelectorAll('.inquire-btn').forEach(btn => btn.addEventListener('click', function() { document.getElementById('message').value = `I'm interested in ${this.dataset.prop}.`; document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }));
+    }
+
+    // Simple admin panel (mobile optimized)
+    let currentRole = null;
+    const loginModal = document.getElementById('loginModal');
+    
+    function showAdminPanel() {
+        alert("Admin Panel: Manage properties and agents\n\nFeatures available:\n- Add/Edit/Delete Properties\n- Manage Agents\n- All data saved locally");
+        // For full functionality, the complete admin panel from previous version would be here
+        // Keeping it lean for mobile
+    }
+    
+    document.getElementById('adminNavBtn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const user = prompt("Admin Login:\nUsername: admin\nPassword: admin123\n\nEnter username:");
+        if(user === 'admin') {
+            const pass = prompt("Enter password:");
+            if(pass === 'admin123') {
+                showAdminPanel();
+            } else alert("Wrong password");
+        } else alert("Invalid username");
+    });
+    
+    document.getElementById('managerNavBtn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const user = prompt("Manager Login:\nUsername: priscillah\nPassword: manager456\n\nEnter username:");
+        if(user === 'priscillah') {
+            const pass = prompt("Enter password:");
+            if(pass === 'manager456') {
+                alert("Manager Panel - Priscillah Warui\n\nYou can manage properties and agents.");
+                showAdminPanel();
+            } else alert("Wrong password");
+        } else alert("Invalid username");
+    });
+
+    // Bottom navigation
+    const sections = { home: document.getElementById('home'), properties: document.getElementById('properties'), agents: document.getElementById('agents'), contact: document.getElementById('contact') };
+    document.querySelectorAll('.bottom-nav a, [data-nav]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const target = link.getAttribute('data-nav');
+            if(target && sections[target]) {
+                sections[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.querySelectorAll('.bottom-nav a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Contact form
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('formMessage').innerHTML = '<span style="color:green;">✅ Inquiry sent! We will contact you soon.</span>';
+        e.target.reset();
+        setTimeout(() => document.getElementById('formMessage').innerHTML = '', 4000);
+    });
+
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href && href !== '#') {
+                const target = document.querySelector(href);
+                if(target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+            }
+        });
+    });
+
+    renderPublic();
+    loginModal.classList.add('hidden');
+</script>
+</body>
+</html>

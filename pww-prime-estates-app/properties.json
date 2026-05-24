@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Luxury Villa - Kilimani",
+    "price": "KES 45,000,000",
+    "details": "5 Bedrooms | 4 Baths | Pool | Garden",
+    "description": "Modern finishes, prime location near shopping malls.",
+    "image": "https://via.placeholder.com/300x200?text=Luxury+Villa"
+  },
+  {
+    "id": 2,
+    "title": "Commercial Plaza - Westlands",
+    "price": "KES 120,000/month",
+    "details": "2000 sq ft | 5 Offices | Boardroom",
+    "description": "High-traffic area, perfect for businesses.",
+    "image": "https://via.placeholder.com/300x200?text=Commercial+Space"
+  },
+  {
+    "id": 3,
+    "title": "Land - Ruiru",
+    "price": "KES 2,500,000",
+    "details": "1/8 Acre | Surveyed | Title Deed Ready",
+    "description": "Close to tarmac road, ideal for development.",
+    "image": "https://via.placeholder.com/300x200?text=Land"
+  }
+]

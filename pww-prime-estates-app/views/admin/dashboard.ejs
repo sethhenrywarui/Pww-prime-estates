@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - PWW Prime Estates</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🏡 PWW Prime Estates - Admin</div>
+            <ul>
+                <li><a href="/">Back to Site</a></li>
+                <li><a href="/admin/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="padding: 2rem;">
+        <h2>Admin Dashboard</h2>
+
+        <h3>Properties</h3>
+        <a href="/admin/properties/new" class="btn">Add New Property</a>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% properties.forEach(property => { %>
+                    <tr>
+                        <td><%= property.title %></td>
+                        <td><%= property.price %></td>
+                        <td>
+                            <a href="/admin/properties/<%= property.id %>/edit">Edit</a> |
+                            <form method="POST" action="/admin/properties/<%= property.id %>?_method=DELETE" style="display: inline;">
+                                <button type="submit" onclick="return confirm('Delete this property?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <h3>Agents</h3>
+        <a href="/admin/agents/new" class="btn">Add New Agent</a>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% agents.forEach(agent => { %>
+                    <tr>
+                        <td><%= agent.name %></td>
+                        <td><%= agent.phone %></td>
+                        <td><%= agent.email %></td>
+                        <td>
+                            <a href="/admin/agents/<%= agent.id %>/edit">Edit</a> |
+                            <form method="POST" action="/admin/agents/<%= agent.id %>?_method=DELETE" style="display: inline;">
+                                <button type="submit" onclick="return confirm('Delete this agent?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+
+        <h3>Contact Messages</h3>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% contacts.forEach(contact => { %>
+                    <tr>
+                        <td><%= contact.name %></td>
+                        <td><%= contact.email %></td>
+                        <td><%= contact.message %></td>
+                        <td><%= new Date(contact.date).toLocaleDateString() %></td>
+                        <td>
+                            <form method="POST" action="/admin/contacts/<%= contact.id %>?_method=DELETE" style="display: inline;">
+                                <button type="submit" onclick="return confirm('Delete this message?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>

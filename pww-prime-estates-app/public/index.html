@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWW Prime Estates | Properties in Kenya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🏡 PWW Prime Estates</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/admin">Admin</a></li>
+            </ul>
+        </nav>
+        <div class="hero" id="home">
+            <h1>Find Your Dream Property in Kenya</h1>
+            <p>Luxury homes | Commercial spaces | Land for sale | Affordable rentals</p>
+            <a href="#properties" class="btn">Browse Properties</a>
+        </div>
+    </header>
+
+    <section id="properties" class="properties">
+        <h2>Featured Properties</h2>
+        <div class="property-grid" id="property-grid">
+            <!-- Properties will be loaded here -->
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Our Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>🔑 Property Sales</h3>
+                <p>Buy and sell residential & commercial properties with expert guidance.</p>
+            </div>
+            <div class="service-card">
+                <h3>📄 Leasing & Rentals</h3>
+                <p>Find long-term leases or short-term rentals across Kenya.</p>
+            </div>
+            <div class="service-card">
+                <h3>🏗️ Land Acquisition</h3>
+                <p>Secure prime land for investment or construction.</p>
+            </div>
+            <div class="service-card">
+                <h3>⚖️ Legal Support</h3>
+                <p>We assist with title searches, contracts, and conveyancing.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Contact Us</h2>
+        <div class="contact-info" id="contact-info">
+            <!-- Agents will be loaded here -->
+        </div>
+        
+        <h3 style="margin-top: 40px;">Or Send Us a Message</h3>
+        <form id="contactForm" method="POST" action="/contact">
+            <input type="text" id="name" name="name" placeholder="Your Name" required>
+            <input type="email" id="email" name="email" placeholder="Your Email" required>
+            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number (Optional)">
+            <textarea id="message" name="message" placeholder="Message / Property inquiry" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+        <div id="formMessage" class="form-message"></div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/254723857449" class="float-whatsapp" target="_blank">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        <span>Chat with us</span>
+    </a>
+
+    <footer>
+        <p>&copy; 2025 PWW Prime Estates. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

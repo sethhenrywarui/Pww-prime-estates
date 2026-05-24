@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PWW Prime Estates | Full Stack Property Manager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Client Site Styles (Public) */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background: #f9fafb;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffc?w=1920&h=700&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            color: white;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: #f3f4f6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: #f59e0b;
+        }
+
+        .admin-link, .manager-link {
+            background: #f59e0b20;
+            padding: 6px 14px;
+            border-radius: 40px;
+            border: 1px solid #f59e0b;
+            font-weight: 600;
+        }
+
+        .hero {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .hero h1 { font-size: 3.2rem; margin-bottom: 1rem; animation: fadeUp 0.9s ease; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; max-width: 700px; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .btn, .btn-small {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 1rem;
+        }
+
+        .btn-small { padding: 0.5rem 1.3rem; font-size: 0.85rem; }
+        .btn:hover, .btn-small:hover { background: #ea580c; transform: translateY(-2px); }
+
+        section { padding: 5rem 5%; text-align: center; }
+        section h2 { font-size: 2.5rem; margin-bottom: 2rem; position: relative; display: inline-block; color: #1e293b; }
+        section h2:after { content: ''; position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%); width: 70px; height: 3px; background: #f59e0b; }
+
+        .property-grid, .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .property-card, .agent-card {
+            background: white;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+        }
+
+        .property-card:hover, .agent-card:hover { transform: translateY(-8px); }
+        .property-card img, .agent-card img { width: 100%; height: 220px; object-fit: cover; }
+        .property-info, .agent-info { padding: 1.5rem; text-align: left; }
+        .price { font-size: 1.5rem; font-weight: 800; color: #f97316; }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .whatsapp-link {
+            background: #25D366 !important;
+            color: white !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .float-whatsapp {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 12px 20px;
+            display: flex;
+            gap: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 1100;
+        }
+
+        .float-whatsapp:hover { transform: scale(1.05); background: #128C7E; }
+
+        footer { background: #111827; color: #cbd5e1; text-align: center; padding: 2rem; }
+
+        /* ========== ADMIN / MANAGER DASHBOARDS ========== */
+        .admin-dashboard, .manager-dashboard {
+            background: #0f172a;
+            min-height: 100vh;
+            max-height: 100vh;
+            color: #e2e8f0;
+            font-family: 'Inter', system-ui, sans-serif;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        
+        .admin-dashboard::-webkit-scrollbar, .manager-dashboard::-webkit-scrollbar {
+            width: 10px;
+        }
+        .admin-dashboard::-webkit-scrollbar-track, .manager-dashboard::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 5px;
+        }
+        .admin-dashboard::-webkit-scrollbar-thumb, .manager-dashboard::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 5px;
+        }
+        
+        .admin-header, .manager-header {
+            background: #1e293b;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f59e0b;
+            position: sticky;
+            top: 0;
+            z-index: 2100;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .admin-header h1, .manager-header h1 { color: #f59e0b; font-size: 1.6rem; }
+        .admin-content, .manager-content { padding: 2rem; max-width: 1400px; margin: 0 auto; }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 1.8rem;
+            border-radius: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #334155;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #f59e0b;
+            box-shadow: 0 10px 25px -5px rgba(245,158,11,0.3);
+        }
+        .stat-card h3 { font-size: 2.8rem; color: #f59e0b; margin-bottom: 0.5rem; }
+        .stat-card p { font-size: 1rem; color: #94a3b8; }
+        .stat-card .click-hint { font-size: 0.7rem; color: #64748b; margin-top: 0.5rem; }
+        
+        .management-section {
+            background: #1e293b;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            overflow: visible;
+        }
+        .section-header {
+            padding: 1.2rem 1.5rem;
+            background: #334155;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-radius: 1rem 1rem 0 0;
+        }
+        .section-header:hover { background: #475569; }
+        .section-content { 
+            padding: 1.5rem; 
+            display: block;
+            max-height: 550px;
+            overflow-y: auto;
+            overflow-x: auto;
+        }
+        .section-content::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .section-content::-webkit-scrollbar-track { background: #0f172a; border-radius: 4px; }
+        .section-content::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 4px; }
+        .management-section.hide-section .section-content { display: none; }
+        
+        .property-table, .agents-table { overflow-x: auto; width: 100%; }
+        .property-table table, .agents-table table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        .property-table th, .property-table td, .agents-table th, .agents-table td { 
+            padding: 0.8rem; text-align: left; border-bottom: 1px solid #334155; vertical-align: middle;
+        }
+        .property-table th, .agents-table th { background: #0f172a; color: #f59e0b; position: sticky; top: 0; z-index: 10; }
+        
+        .edit-btn, .delete-btn, .save-btn, .cancel-btn {
+            padding: 0.3rem 0.8rem;
+            border-radius: 0.4rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 0 0.2rem;
+            font-size: 0.8rem;
+        }
+        .edit-btn { background: #3b82f6; color: white; }
+        .delete-btn { background: #ef4444; color: white; }
+        .save-btn { background: #10b981; color: white; }
+        .cancel-btn { background: #64748b; color: white; }
+        
+        .add-form { 
+            background: #0f172a; 
+            padding: 1.5rem; 
+            border-radius: 1rem; 
+            margin-bottom: 1.5rem;
+            border: 1px solid #334155;
+        }
+        .add-form h3 { margin-bottom: 1rem; color: #f59e0b; }
+        .add-form input, .add-form textarea { 
+            width: 100%; padding: 0.7rem; margin: 0.5rem 0; border-radius: 0.5rem; 
+            border: 1px solid #475569; background: #1e293b; color: white; 
+        }
+        .add-form input:focus, .add-form textarea:focus { outline: none; border-color: #f59e0b; }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .drag-area { 
+            border: 2px dashed #f59e0b; border-radius: 1rem; padding: 1rem; text-align: center; 
+            cursor: pointer; margin-bottom: 1rem; background: #0f172a; transition: all 0.3s;
+        }
+        .drag-area:hover { background: #1e293b; border-color: #f97316; }
+        .image-preview { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+        .preview-img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 2px solid #f59e0b; }
+        .remove-img-btn { background: #ef4444; color: white; border: none; border-radius: 50%; width: 22px; height: 22px; cursor: pointer; font-size: 12px; margin-left: 5px; }
+        
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(8px);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-card {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            color: white;
+        }
+        .login-card input {
+            width: 100%;
+            margin: 12px 0;
+            padding: 12px;
+            border-radius: 0.5rem;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: white;
+        }
+        .hidden { display: none; }
+        .role-badge { background: #f59e0b; color: #0f172a; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; margin-left: 10px; font-weight: bold; }
+        .logout-btn { background: #ef4444; color: white; border: none; padding: 0.5rem 1.5rem; border-radius: 0.5rem; cursor: pointer; }
+        .logout-btn:hover { background: #dc2626; }
+        .close-dash-btn { background: #64748b; margin-left: 1rem; }
+        .inline-edit-input { width: 100%; background: #0f172a; color: white; border: 1px solid #f59e0b; border-radius: 0.3rem; padding: 0.3rem; }
+        .action-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+        
+        @media (max-width: 768px) {
+            .property-table th, .property-table td { font-size: 0.75rem; padding: 0.5rem; }
+            .admin-content, .manager-content { padding: 1rem; }
+            .section-content { max-height: 450px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PUBLIC CLIENT SITE -->
+<header>
+    <nav>
+        <div class="logo">🏡 PWW Prime Estates</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#agents">Agents</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" id="adminNavBtn" class="admin-link">👑 Admin</a></li>
+            <li><a href="#" id="managerNavBtn" class="manager-link">⭐ Manager</a></li>
+        </ul>
+    </nav>
+    <div class="hero" id="home">
+        <h1>Find Your Dream Property in Kenya</h1>
+        <p>Luxury villas • Commercial spaces • Land • Expert Agents</p>
+        <a href="#properties" class="btn">Browse Properties →</a>
+    </div>
+</header>
+
+<section id="properties"><h2>Featured Properties</h2><div id="propertiesContainer" class="property-grid"></div></section>
+<section id="agents"><h2>Our Real Estate Agents</h2><div id="agentsContainer" class="agents-grid"></div></section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-info">
+        <div class="contact-card"><h3>📞 Call Us</h3><p><a href="tel:+254723857449">+254 723 857 449</a></p><p><a href="tel:+254724698582">+254 724 698 582</a></p></div>
+        <div class="contact-card"><h3>💬 WhatsApp</h3><p><a href="https://wa.me/254723857449" target="_blank" class="whatsapp-link">Chat Seth</a></p><p><a href="https://wa.me/254724698582" target="_blank" class="whatsapp-link">Chat Priscillah</a></p></div>
+        <div class="contact-card"><h3>📧 Email</h3><p><a href="mailto:info@pwwprimeestates.co.ke">info@pwwprimeestates.co.ke</a></p><p>📍 Nairobi, Kenya</p></div>
+    </div>
+    <h3>📝 Send Inquiry</h3>
+    <form id="contactForm" style="max-width:600px; margin:0 auto;">
+        <input type="text" id="name" placeholder="Your Name" required style="width:100%; margin:8px 0; padding:12px; border-radius:40px; border:1px solid #ccc;">
+        <input type="email" id="email" placeholder="Your Email" required style="width:100%; margin:8px 0; padding:12px; border-radius:40px;">
+        <input type="tel" id="phone" placeholder="Phone Number" style="width:100%; margin:8px 0; padding:12px; border-radius:40px;">
+        <textarea id="message" placeholder="I'm interested in..." required rows="3" style="width:100%; margin:8px 0; padding:12px; border-radius:20px;"></textarea>
+        <button type="submit" class="btn">Send Message</button>
+    </form>
+    <div id="formMessage" style="margin-top: 1rem;"></div>
+</section>
+
+<a href="https://wa.me/254723857449" class="float-whatsapp" target="_blank">💬 WhatsApp</a>
+<footer><p>&copy; 2025 PWW Prime Estates. All rights reserved.</p></footer>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="login-overlay hidden">
+    <div class="login-card">
+        <h2 id="loginTitle">Admin / Manager Login</h2>
+        <input type="text" id="loginUser" placeholder="Username">
+        <input type="password" id="loginPass" placeholder="Password">
+        <button id="loginSubmitBtn" class="btn">Login</button>
+        <p style="margin-top: 12px;">Admin: admin / admin123 | Manager: priscillah / manager456</p>
+    </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard" class="admin-dashboard hidden">
+    <div class="admin-header">
+        <h1>🏢 PWW Prime Estates <span class="role-badge">ADMIN PANEL</span></h1>
+        <div><button id="closeAdminDash" class="logout-btn close-dash-btn">✖️ Close</button><button id="logoutAdminBtn" class="logout-btn">🚪 Logout</button></div>
+    </div>
+    <div class="admin-content">
+        <div class="stats-cards">
+            <div class="stat-card" id="adminPropertiesStat"><h3 id="totalProperties">0</h3><p>🏠 Total Properties</p><div class="click-hint">▼ Click to manage</div></div>
+            <div class="stat-card" id="adminAgentsStat"><h3 id="totalAgents">0</h3><p>👥 Total Agents</p><div class="click-hint">▼ Click to manage</div></div>
+        </div>
+        
+        <div id="adminPropertiesSection" class="management-section hide-section">
+            <div class="section-header"><span>🏠 Property Management</span><span class="toggle-icon">▼</span></div>
+            <div class="section-content">
+                <div class="add-form">
+                    <h3>➕ Add New Property (Drag & Click Image)</h3>
+                    <div id="adminDragArea" class="drag-area">📸 Drag & Drop Image Here or Click to Upload<br><small>JPG, PNG (Max 2MB)</small><input type="file" id="adminImageFile" accept="image/*" style="display:none;"><div id="adminImagePreview" class="image-preview"></div></div>
+                    <div class="form-row">
+                        <input type="text" id="adminTitle" placeholder="Property Title *">
+                        <input type="text" id="adminPrice" placeholder="Price (KES) *">
+                        <input type="text" id="adminDetails" placeholder="Details (e.g., 3 Beds | 2 Baths)">
+                    </div>
+                    <textarea id="adminDesc" placeholder="Description" rows="2"></textarea>
+                    <input type="hidden" id="adminImageBase64">
+                    <button id="adminAddBtn" class="btn" style="margin-top:1rem;">✅ Add Property</button>
+                </div>
+                <div class="property-table">
+                    <h3>📋 Existing Properties (Click Edit to change image too)</h3>
+                    <table id="adminPropertiesTable">
+                        <thead><tr><th>Image</th><th>Title</th><th>Price</th><th>Details</th><th>Description</th><th>Actions</th></tr></thead>
+                        <tbody id="adminPropsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div id="adminAgentsSection" class="management-section hide-section">
+            <div class="section-header"><span>👥 Agent Management</span><span class="toggle-icon">▼</span></div>
+            <div class="section-content">
+                <div class="add-form">
+                    <h3>➕ Add New Agent</h3>
+                    <div class="form-row">
+                        <input type="text" id="adminAgentName" placeholder="Full Name *">
+                        <input type="text" id="adminAgentPhone" placeholder="WhatsApp Number *">
+                        <input type="email" id="adminAgentEmail" placeholder="Email">
+                        <input type="text" id="adminAgentImage" placeholder="Photo URL">
+                    </div>
+                    <button id="adminAddAgentBtn" class="btn-small">➕ Add Agent</button>
+                </div>
+                <div class="agents-table">
+                    <h3>📋 Existing Agents</h3>
+                    <table id="adminAgentsTable"><thead><tr><th>Photo</th><th>Name</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead><tbody id="adminAgentsTableBody"></tbody></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MANAGER DASHBOARD -->
+<div id="managerDashboard" class="manager-dashboard hidden">
+    <div class="manager-header">
+        <h1>⭐ PWW Prime Estates <span class="role-badge">MANAGER - Priscillah Warui</span></h1>
+        <div><button id="closeManagerDash" class="logout-btn close-dash-btn">✖️ Close</button><button id="logoutManagerBtn" class="logout-btn">🚪 Logout</button></div>
+    </div>
+    <div class="manager-content">
+        <div class="stats-cards">
+            <div class="stat-card" id="managerPropertiesStat"><h3 id="managerTotalProperties">0</h3><p>🏠 Total Properties</p><div class="click-hint">▼ Click to manage</div></div>
+            <div class="stat-card" id="managerAgentsStat"><h3 id="managerTotalAgents">0</h3><p>👥 Total Agents</p><div class="click-hint">▼ Click to manage</div></div>
+        </div>
+        
+        <div id="managerPropertiesSection" class="management-section hide-section">
+            <div class="section-header"><span>🏠 Property Management</span><span class="toggle-icon">▼</span></div>
+            <div class="section-content">
+                <div class="add-form">
+                    <h3>➕ Add New Property (Drag & Click Image)</h3>
+                    <div id="managerDragArea" class="drag-area">📸 Drag & Drop Image Here or Click to Upload<input type="file" id="managerImageFile" accept="image/*" style="display:none;"><div id="managerImagePreview" class="image-preview"></div></div>
+                    <div class="form-row">
+                        <input type="text" id="managerTitle" placeholder="Property Title *">
+                        <input type="text" id="managerPrice" placeholder="Price (KES) *">
+                        <input type="text" id="managerDetails" placeholder="Details">
+                    </div>
+                    <textarea id="managerDesc" placeholder="Description" rows="2"></textarea>
+                    <input type="hidden" id="managerImageBase64">
+                    <button id="managerAddBtn" class="btn" style="margin-top:1rem;">✅ Add Property</button>
+                </div>
+                <div class="property-table">
+                    <h3>📋 Existing Properties (Click Edit to change image)</h3>
+                    <table id="managerPropertiesTable"><thead><tr><th>Image</th><th>Title</th><th>Price</th><th>Details</th><th>Description</th><th>Actions</th></tr></thead><tbody id="managerPropsTableBody"></tbody></table>
+                </div>
+            </div>
+        </div>
+        
+        <div id="managerAgentsSection" class="management-section hide-section">
+            <div class="section-header"><span>👥 Agent Management</span><span class="toggle-icon">▼</span></div>
+            <div class="section-content">
+                <div class="add-form">
+                    <h3>➕ Add New Agent</h3>
+                    <div class="form-row">
+                        <input type="text" id="managerAgentName" placeholder="Full Name *">
+                        <input type="text" id="managerAgentPhone" placeholder="WhatsApp Number *">
+                        <input type="email" id="managerAgentEmail" placeholder="Email">
+                        <input type="text" id="managerAgentImage" placeholder="Photo URL">
+                    </div>
+                    <button id="managerAddAgentBtn" class="btn-small">➕ Add Agent</button>
+                </div>
+                <div class="agents-table">
+                    <h3>📋 Existing Agents</h3>
+                    <table id="managerAgentsTable"><thead><tr><th>Photo</th><th>Name</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead><tbody id="managerAgentsTableBody"></tbody></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========== EXISTING PROPERTIES ==========
+    let properties = [
+        { id: "p1", title: "Luxury Villa - Kilimani", price: "KES 45,000,000", details: "5 Bedrooms | 4 Baths | Pool", desc: "Modern finishes, prime location near malls. 24/7 security.", image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&h=280&fit=crop" },
+        { id: "p2", title: "Commercial Plaza - Westlands", price: "KES 120,000/month", details: "2000 sq ft | 5 Offices | Boardroom", desc: "High-traffic area, ample parking.", image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=500&h=280&fit=crop" },
+        { id: "p3", title: "Land - Ruiru", price: "KES 2,500,000", details: "1/8 Acre | Surveyed", desc: "Close to tarmac, water & electricity.", image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&h=280&fit=crop" },
+        { id: "p4", title: "Modern Apartment - Kilimani", price: "KES 35,000/month", details: "3 Beds | 2 Baths", desc: "Fully furnished, gym, pool.", image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=500&h=280&fit=crop" },
+        { id: "p5", title: "Beachfront Villa - Diani", price: "KES 85,000,000", details: "6 Beds | 5 Baths", desc: "Direct beach access, private garden.", image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=500&h=280&fit=crop" }
+    ];
+    let agents = [
+        { id: "a1", name: "Seth Henry", phone: "254723857449", email: "seth@pww.co.ke", image: "https://randomuser.me/api/portraits/men/32.jpg" },
+        { id: "a2", name: "Priscillah Warui", phone: "254724698582", email: "Priscillahwarui90@gmail.com", image: "https://randomuser.me/api/portraits/women/68.jpg" }
+    ];
+
+    function saveData() { localStorage.setItem("pww_properties", JSON.stringify(properties)); localStorage.setItem("pww_agents", JSON.stringify(agents)); }
+    function loadData() { const p = localStorage.getItem("pww_properties"); if(p) properties = JSON.parse(p); const a = localStorage.getItem("pww_agents"); if(a) agents = JSON.parse(a); saveData(); }
+    loadData();
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+
+    function renderPublic() {
+        document.getElementById("propertiesContainer").innerHTML = properties.map(p => `<div class="property-card"><img src="${p.image}" onerror="this.src='https://placehold.co/500x280'"><div class="property-info"><h3>${escapeHtml(p.title)}</h3><p class="price">${escapeHtml(p.price)}</p><p>${escapeHtml(p.details)}</p><p>${escapeHtml(p.desc)}</p><button class="btn-small inquire-btn" data-prop="${escapeHtml(p.title)}">📞 Inquire</button></div></div>`).join("");
+        document.getElementById("agentsContainer").innerHTML = agents.map(a => `<div class="agent-card"><img src="${a.image}" onerror="this.src='https://randomuser.me/api/portraits/lego/1.jpg'"><div class="agent-info"><h3>${escapeHtml(a.name)}</h3><p>📞 <a href="tel:+${a.phone}">+${a.phone}</a></p><p>✉️ ${escapeHtml(a.email)}</p><a href="https://wa.me/${a.phone}" target="_blank" class="btn-small" style="background:#25D366;">💬 Chat</a></div></div>`).join("");
+        document.querySelectorAll('.inquire-btn').forEach(btn => btn.addEventListener('click', function() { document.getElementById('message').value = `I'm interested in ${this.dataset.prop}.`; document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }); }));
+    }
+
+    // Edit function with DRAG & DROP IMAGE SUPPORT
+    function makeEditable(rowId, propId, tableType) {
+        const prop = properties.find(p => p.id === propId);
+        if(!prop) return;
+        const row = document.getElementById(rowId);
+        row.innerHTML = `
+            <td><img src="${prop.image}" id="current-img-${propId}" width="50" height="50" style="border-radius:8px; object-fit:cover;"><br>
+                <div class="edit-drag-area" id="edit-drag-${propId}" style="border:1px dashed #f59e0b; border-radius:8px; padding:5px; margin-top:5px; text-align:center; cursor:pointer; font-size:10px;">📷 Drag or Click new image</div>
+                <input type="file" id="edit-file-${propId}" accept="image/*" style="display:none;">
+                <div id="edit-preview-${propId}" class="image-preview"></div>
+            </td>
+            <td><input type="text" id="edit-title-${propId}" value="${escapeHtml(prop.title)}" class="inline-edit-input"></td>
+            <td><input type="text" id="edit-price-${propId}" value="${escapeHtml(prop.price)}" class="inline-edit-input"></td>
+            <td><input type="text" id="edit-details-${propId}" value="${escapeHtml(prop.details)}" class="inline-edit-input"></td>
+            <td><input type="text" id="edit-desc-${propId}" value="${escapeHtml(prop.desc)}" class="inline-edit-input"></td>
+            <td class="action-buttons"><button class="save-edit-prop" data-id="${propId}" data-table="${tableType}">💾 Save</button><button class="cancel-edit" data-id="${propId}" data-table="${tableType}">❌ Cancel</button></td>
+        `;
+        // Setup drag drop for this edit row
+        const dragArea = document.getElementById(`edit-drag-${propId}`);
+        const fileInput = document.getElementById(`edit-file-${propId}`);
+        const previewDiv = document.getElementById(`edit-preview-${propId}`);
+        let newImageData = null;
+        if(dragArea) {
+            dragArea.addEventListener('click', () => fileInput.click());
+            dragArea.addEventListener('dragover', e => { e.preventDefault(); dragArea.style.background = '#334155'; });
+            dragArea.addEventListener('dragleave', () => dragArea.style.background = 'transparent');
+            dragArea.addEventListener('drop', e => { e.preventDefault(); dragArea.style.background = 'transparent'; const file = e.dataTransfer.files[0]; if(file && file.type.startsWith('image/')) processEditImage(file, previewDiv, (data) => newImageData = data); });
+            fileInput.addEventListener('change', e => { if(e.target.files[0]) processEditImage(e.target.files[0], previewDiv, (data) => newImageData = data); });
+        }
+        row.querySelector('.save-edit-prop').addEventListener('click', () => {
+            prop.title = document.getElementById(`edit-title-${propId}`).value;
+            prop.price = document.getElementById(`edit-price-${propId}`).value;
+            prop.details = document.getElementById(`edit-details-${propId}`).value;
+            prop.desc = document.getElementById(`edit-desc-${propId}`).value;
+            if(newImageData) prop.image = newImageData;
+            saveData(); renderPublic();
+            if(tableType === 'admin') renderAdminTables(); else renderManagerTables();
+            alert("✅ Property updated successfully!");
+        });
+        row.querySelector('.cancel-edit').addEventListener('click', () => { if(tableType === 'admin') renderAdminTables(); else renderManagerTables(); });
+    }
+    function processEditImage(file, previewDiv, callback) {
+        if(file.size > 2*1024*1024) { alert("Max 2MB"); return; }
+        const reader = new FileReader();
+        reader.onload = e => { previewDiv.innerHTML = `<img src="${e.target.result}" class="preview-img"><button class="remove-img-btn" onclick="this.parentElement.innerHTML=''">✕</button>`; callback(e.target.result); };
+        reader.readAsDataURL(file);
+    }
+
+    function renderAdminTables() {
+        const body = document.getElementById("adminPropsTableBody");
+        if(body) {
+            body.innerHTML = properties.map(prop => `<tr id="admin-row-${prop.id}"><td><img src="${prop.image}" width="50" height="50" style="border-radius:8px;"></td><td>${escapeHtml(prop.title)}</td><td>${escapeHtml(prop.price)}</td><td>${escapeHtml(prop.details)}</td><td>${escapeHtml(prop.desc)}</td><td class="action-buttons"><button class="edit-prop" data-id="${prop.id}">✏️ Edit</button><button class="delete-prop" data-id="${prop.id}">🗑️ Delete</button></td></tr>`).join("");
+            document.querySelectorAll('#adminPropsTableBody .delete-prop').forEach(btn => btn.addEventListener('click', () => { if(confirm("Delete?")) { properties = properties.filter(p => p.id !== btn.dataset.id); saveData(); renderPublic(); renderAdminTables(); updateStats(); } }));
+            document.querySelectorAll('#adminPropsTableBody .edit-prop').forEach(btn => btn.addEventListener('click', () => makeEditable(`admin-row-${btn.dataset.id}`, btn.dataset.id, 'admin')));
+        }
+        const agentBody = document.getElementById("adminAgentsTableBody");
+        if(agentBody) {
+            agentBody.innerHTML = agents.map(a => `<tr id="admin-agent-row-${a.id}"><td><img src="${a.image}" width="40" height="40" style="border-radius:50%;"></td><td>${escapeHtml(a.name)}</td><td>${a.phone}</td><td>${escapeHtml(a.email)}</td><td><button class="delete-agent" data-id="${a.id}">🗑️ Delete</button></td></tr>`).join("");
+            document.querySelectorAll('#adminAgentsTableBody .delete-agent').forEach(btn => btn.addEventListener('click', () => { if(confirm("Remove agent?")) { agents = agents.filter(a => a.id !== btn.dataset.id); saveData(); renderPublic(); renderAdminTables(); updateStats(); } }));
+        }
+        updateStats();
+    }
+    function renderManagerTables() {
+        const body = document.getElementById("managerPropsTableBody");
+        if(body) {
+            body.innerHTML = properties.map(prop => `<tr id="manager-row-${prop.id}"><td><img src="${prop.image}" width="50" height="50" style="border-radius:8px;"></td><td>${escapeHtml(prop.title)}</td><td>${escapeHtml(prop.price)}</td><td>${escapeHtml(prop.details)}</td><td>${escapeHtml(prop.desc)}</td><td class="action-buttons"><button class="edit-manager-prop" data-id="${prop.id}">✏️ Edit</button><button class="delete-manager-prop" data-id="${prop.id}">🗑️ Delete</button></td></tr>`).join("");
+            document.querySelectorAll('#managerPropsTableBody .delete-manager-prop').forEach(btn => btn.addEventListener('click', () => { if(confirm("Delete?")) { properties = properties.filter(p => p.id !== btn.dataset.id); saveData(); renderPublic(); renderManagerTables(); updateStats(); } }));
+            document.querySelectorAll('#managerPropsTableBody .edit-manager-prop').forEach(btn => btn.addEventListener('click', () => makeEditable(`manager-row-${btn.dataset.id}`, btn.dataset.id, 'manager')));
+        }
+        const agentBody = document.getElementById("managerAgentsTableBody");
+        if(agentBody) {
+            agentBody.innerHTML = agents.map(a => `<tr id="manager-agent-row-${a.id}"><td><img src="${a.image}" width="40" height="40" style="border-radius:50%;"></td><td>${escapeHtml(a.name)}</td><td>${a.phone}</td><td>${escapeHtml(a.email)}</td><td><button class="delete-manager-agent" data-id="${a.id}">🗑️ Delete</button></td></tr>`).join("");
+            document.querySelectorAll('#managerAgentsTableBody .delete-manager-agent').forEach(btn => btn.addEventListener('click', () => { if(confirm("Remove agent?")) { agents = agents.filter(a => a.id !== btn.dataset.id); saveData(); renderPublic(); renderManagerTables(); updateStats(); } }));
+        }
+        document.getElementById("managerTotalProperties").innerText = properties.length;
+        document.getElementById("managerTotalAgents").innerText = agents.length;
+    }
+    function updateStats() { document.getElementById("totalProperties").innerText = properties.length; document.getElementById("totalAgents").innerText = agents.length; }
+
+    function setupDragDrop(areaId, fileInputId, previewId, hiddenInputId) {
+        const area = document.getElementById(areaId), fileInput = document.getElementById(fileInputId), preview = document.getElementById(previewId);
+        if(!area) return;
+        area.addEventListener('click', () => fileInput.click());
+        area.addEventListener('dragover', e => { e.preventDefault(); area.classList.add('drag-over'); });
+        area.addEventListener('dragleave', () => area.classList.remove('drag-over'));
+        area.addEventListener('drop', e => { e.preventDefault(); area.classList.remove('drag-over'); const file = e.dataTransfer.files[0]; if(file && file.type.startsWith('image/')) processImage(file, preview, hiddenInputId); else alert("Drop image file"); });
+        fileInput.addEventListener('change', e => { if(e.target.files[0]) processImage(e.target.files[0], preview, hiddenInputId); });
+    }
+    function processImage(file, previewDiv, hiddenInputId) {
+        if(file.size > 2*1024*1024) { alert("Max 2MB"); return; }
+        const reader = new FileReader();
+        reader.onload = e => { previewDiv.innerHTML = `<img src="${e.target.result}" class="preview-img">`; document.getElementById(hiddenInputId).value = e.target.result; };
+        reader.readAsDataURL(file);
+    }
+    function addProperty(role, title, price, details, desc, imageBase64) {
+        if(!title || !price) { alert("Title and Price required"); return false; }
+        const newProp = { id: crypto.randomUUID(), title, price, details: details || "Premium", desc: desc || "Contact us", image: imageBase64 || "https://images.unsplash.com/photo-1560518883-ce09059eeffc?w=500&h=280&fit=crop" };
+        properties.push(newProp); saveData(); renderPublic();
+        if(role === 'admin') renderAdminTables(); else renderManagerTables();
+        alert("✅ Property added!");
+        return true;
+    }
+    function toggleSection(sectionId) { const s = document.getElementById(sectionId); if(s) { s.classList.toggle("hide-section"); const icon = s.querySelector(".toggle-icon"); if(icon) icon.textContent = s.classList.contains("hide-section") ? "▼" : "▲"; } }
+    function initToggles() {
+        document.getElementById("adminPropertiesStat")?.addEventListener("click", () => toggleSection("adminPropertiesSection"));
+        document.getElementById("adminAgentsStat")?.addEventListener("click", () => toggleSection("adminAgentsSection"));
+        document.getElementById("managerPropertiesStat")?.addEventListener("click", () => toggleSection("managerPropertiesSection"));
+        document.getElementById("managerAgentsStat")?.addEventListener("click", () => toggleSection("managerAgentsSection"));
+        document.querySelectorAll(".section-header").forEach(h => h.addEventListener("click", (e) => { e.stopPropagation(); const s = h.closest(".management-section"); if(s) { s.classList.toggle("hide-section"); const icon = h.querySelector(".toggle-icon"); if(icon) icon.textContent = s.classList.contains("hide-section") ? "▼" : "▲"; } }));
+    }
+
+    let currentRole = null;
+    const loginModal = document.getElementById('loginModal'), adminDash = document.getElementById('adminDashboard'), managerDash = document.getElementById('managerDashboard');
+    function showLogin(role) { document.getElementById('loginTitle').innerHTML = role === 'admin' ? '🔐 Admin Login' : '🔐 Manager Login'; loginModal.classList.remove('hidden'); window.pendingRole = role; }
+    function handleLogin() {
+        const user = document.getElementById('loginUser').value.trim(), pass = document.getElementById('loginPass').value.trim();
+        if(window.pendingRole === 'admin' && user === 'admin' && pass === 'admin123') {
+            currentRole = 'admin'; loginModal.classList.add('hidden'); adminDash.classList.remove('hidden'); managerDash.classList.add('hidden');
+            renderAdminTables(); setupDragDrop('adminDragArea','adminImageFile','adminImagePreview','adminImageBase64'); initToggles();
+        } else if(window.pendingRole === 'manager' && user === 'priscillah' && pass === 'manager456') {
+            currentRole = 'manager'; loginModal.classList.add('hidden'); managerDash.classList.remove('hidden'); adminDash.classList.add('hidden');
+            renderManagerTables(); setupDragDrop('managerDragArea','managerImageFile','managerImagePreview','managerImageBase64'); initToggles();
+        } else alert("Invalid credentials");
+        document.getElementById('loginUser').value = ''; document.getElementById('loginPass').value = '';
+    }
+    document.getElementById('closeAdminDash')?.addEventListener('click', () => { adminDash.classList.add('hidden'); currentRole = null; });
+    document.getElementById('closeManagerDash')?.addEventListener('click', () => { managerDash.classList.add('hidden'); currentRole = null; });
+    document.getElementById('adminNavBtn')?.addEventListener('click', (e) => { e.preventDefault(); if(currentRole === 'admin') adminDash.classList.toggle('hidden'); else showLogin('admin'); });
+    document.getElementById('managerNavBtn')?.addEventListener('click', (e) => { e.preventDefault(); if(currentRole === 'manager') managerDash.classList.toggle('hidden'); else showLogin('manager'); });
+    document.getElementById('loginSubmitBtn')?.addEventListener('click', handleLogin);
+    document.getElementById('logoutAdminBtn')?.addEventListener('click', () => { adminDash.classList.add('hidden'); currentRole=null; });
+    document.getElementById('logoutManagerBtn')?.addEventListener('click', () => { managerDash.classList.add('hidden'); currentRole=null; });
+    document.getElementById('adminAddBtn')?.addEventListener('click', () => addProperty('admin', document.getElementById('adminTitle').value, document.getElementById('adminPrice').value, document.getElementById('adminDetails').value, document.getElementById('adminDesc').value, document.getElementById('adminImageBase64').value));
+    document.getElementById('managerAddBtn')?.addEventListener('click', () => addProperty('manager', document.getElementById('managerTitle').value, document.getElementById('managerPrice').value, document.getElementById('managerDetails').value, document.getElementById('managerDesc').value, document.getElementById('managerImageBase64').value));
+    document.getElementById('adminAddAgentBtn')?.addEventListener('click', () => { let n=document.getElementById('adminAgentName').value, p=document.getElementById('adminAgentPhone').value, e=document.getElementById('adminAgentEmail').value, i=document.getElementById('adminAgentImage').value; if(n&&p){ agents.push({id:crypto.randomUUID(), name:n, phone:p, email:e||"agent@mail.com", image:i||"https://randomuser.me/api/portraits/lego/2.jpg"}); saveData(); renderPublic(); renderAdminTables(); alert("Agent added"); } else alert("Name & Phone required"); });
+    document.getElementById('managerAddAgentBtn')?.addEventListener('click', () => { let n=document.getElementById('managerAgentName').value, p=document.getElementById('managerAgentPhone').value, e=document.getElementById('managerAgentEmail').value, i=document.getElementById('managerAgentImage').value; if(n&&p){ agents.push({id:crypto.randomUUID(), name:n, phone:p, email:e||"agent@mail.com", image:i||"https://randomuser.me/api/portraits/lego/3.jpg"}); saveData(); renderPublic(); renderManagerTables(); alert("Agent added"); } else alert("Name & Phone required"); });
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('formMessage').innerHTML = '<span style="color:green;">✅ Inquiry sent! We will contact you soon.</span>'; e.target.reset(); setTimeout(()=>document.getElementById('formMessage').innerHTML='',4000); });
+    
+    renderPublic();
+    adminDash.classList.add('hidden'); managerDash.classList.add('hidden'); loginModal.classList.add('hidden');
+</script>
+</body>
+</html>

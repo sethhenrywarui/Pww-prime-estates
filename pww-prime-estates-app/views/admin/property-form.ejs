@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= action === 'new' ? 'Add' : 'Edit' %> Property - Admin</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🏡 PWW Prime Estates - Admin</div>
+            <ul>
+                <li><a href="/admin/dashboard">Dashboard</a></li>
+                <li><a href="/admin/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="padding: 2rem; max-width: 600px; margin: 0 auto;">
+        <h2><%= action === 'new' ? 'Add New' : 'Edit' %> Property</h2>
+        <form method="POST" action="<%= action === 'new' ? '/admin/properties' : `/admin/properties/${property.id}?_method=PUT` %>">
+            <input type="text" name="title" placeholder="Title" value="<%= property.title || '' %>" required>
+            <input type="text" name="price" placeholder="Price" value="<%= property.price || '' %>" required>
+            <input type="text" name="details" placeholder="Details" value="<%= property.details || '' %>" required>
+            <textarea name="description" placeholder="Description" required><%= property.description || '' %></textarea>
+            <input type="text" name="image" placeholder="Image URL" value="<%= property.image || '' %>" required>
+            <button type="submit" class="btn"><%= action === 'new' ? 'Add' : 'Update' %> Property</button>
+        </form>
+    </section>
+</body>
+</html>

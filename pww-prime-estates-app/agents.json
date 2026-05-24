@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "Agent 1",
+    "phone": "+254 723 857 449",
+    "email": "agent1@pwwprimeestates.co.ke"
+  },
+  {
+    "id": 2,
+    "name": "Agent 2",
+    "phone": "+254 724 698 582",
+    "email": "agent2@pwwprimeestates.co.ke"
+  }
+]

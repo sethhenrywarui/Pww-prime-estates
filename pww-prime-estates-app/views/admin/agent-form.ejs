@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= action === 'new' ? 'Add' : 'Edit' %> Agent - Admin</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🏡 PWW Prime Estates - Admin</div>
+            <ul>
+                <li><a href="/admin/dashboard">Dashboard</a></li>
+                <li><a href="/admin/logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section style="padding: 2rem; max-width: 600px; margin: 0 auto;">
+        <h2><%= action === 'new' ? 'Add New' : 'Edit' %> Agent</h2>
+        <form method="POST" action="<%= action === 'new' ? '/admin/agents' : `/admin/agents/${agent.id}?_method=PUT` %>">
+            <input type="text" name="name" placeholder="Name" value="<%= agent.name || '' %>" required>
+            <input type="text" name="phone" placeholder="Phone" value="<%= agent.phone || '' %>" required>
+            <input type="email" name="email" placeholder="Email" value="<%= agent.email || '' %>" required>
+            <button type="submit" class="btn"><%= action === 'new' ? 'Add' : 'Update' %> Agent</button>
+        </form>
+    </section>
+</body>
+</html>
